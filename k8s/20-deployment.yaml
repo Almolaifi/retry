@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: board-deploy
+  namespace: board-ns
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: board
+  template:
+    metadata:
+      labels:
+        app: bord
+    spec:
+      containers:
+        - name: board
+          image: DOCKERHUB_USER/cluster-board:1.0
+          ports:
+            - containerPort: 8080
+          env:
+            - name: AWS_ACCESS_KEY_ID
+              value: ""
+            - name: AWS_SECRET_ACCESS_KEY
+              value: ""
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080

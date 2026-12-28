@@ -1,0 +1,3 @@
+# never commit real secrets
+*.env
+*secret*.yaml
